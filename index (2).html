@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Re-Med — Built for the medication schedules big apps ignore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          teal: '#0F766E',
+          coral: '#FB7185',
+          cream: '#FAF7F2',
+          navy: '#0F172A',
+          ink: '#1E293B',
+          muted: '#94A3B8',
+          amber: '#F59E0B',
+          mint: '#6EE7B7',
+          cardline: '#334155',
+          bloblight: '#CCFBF1',
+          slate200: '#E2E8F0',
+          slate300: '#CBD5E1',
+          slatetext: '#64748B',
+        },
+        fontFamily: {
+          lora: ['Lora', 'serif'],
+          dm: ['DM Sans', 'sans-serif'],
+        },
+        borderRadius: {
+          xl2: '24px',
+          pill: '50px',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; line-height: 1.65; color: #1E293B; background:#FAF7F2; overflow-x:hidden; }
+  h1, h2, .font-headline { font-family: 'Lora', serif; line-height: 1.3; }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    * { animation: none !important; }
+  }
+  input:focus-visible, button:focus-visible, a:focus-visible {
+    outline: 2px solid #FB7185;
+    outline-offset: 2px;
+  }
+  .dotted-v {
+    stroke: #CBD5E1;
+    stroke-width: 2;
+    stroke-dasharray: 4 6;
+    fill: none;
+  }
+</style>
+</head>
+<body class="bg-cream">
+
+<!-- NAV -->
+<nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-6 relative z-20">
+  <div class="font-dm font-semibold text-lg">
+    <span class="text-teal">Re</span><span class="text-coral">-</span><span class="text-teal">Med</span>
+  </div>
+  <a href="#waitlist" class="font-dm font-medium text-sm text-teal border border-teal rounded-pill px-5 py-2 hover:bg-teal hover:text-white transition-colors">
+    Join waitlist
+  </a>
+</nav>
+
+<!-- SECTION 1: HERO -->
+<section class="relative max-w-6xl mx-auto px-6 pt-8 pb-24 md:pb-32 overflow-visible">
+
+  <!-- blob background -->
+  <svg class="absolute -z-10 top-[-60px] left-1/2 -translate-x-1/2 w-[900px] max-w-none opacity-70" viewBox="0 0 900 600" aria-hidden="true">
+    <path fill="#CCFBF1" d="M243,72 C349,10 522,-6 634,55 C746,116 793,239 771,349 C749,459 656,556 538,580 C420,604 278,554 191,472 C104,390 30,276 62,187 C94,98 137,134 243,72 Z"/>
+  </svg>
+
+  <div class="relative text-center max-w-3xl mx-auto pt-10">
+
+    <!-- floating dose chips -->
+    <div class="hidden md:block absolute -left-16 top-4">
+      <svg class="absolute left-1/2 top-full h-16 w-40 -translate-x-1/2" viewBox="0 0 160 64" aria-hidden="true">
+        <path class="dotted-v" d="M80,0 C80,30 40,20 20,60"/>
+      </svg>
+      <span class="inline-flex items-center gap-1.5 bg-white text-teal text-xs font-dm font-medium rounded-pill px-4 py-2 shadow-sm border border-teal/20">
+        ✓ Taken — 8:00 AM
+      </span>
+    </div>
+
+    <div class="hidden md:block absolute -right-20 top-0">
+      <svg class="absolute left-1/2 top-full h-20 w-40 -translate-x-1/2" viewBox="0 0 160 80" aria-hidden="true">
+        <path class="dotted-v" d="M80,0 C80,35 120,25 140,70"/>
+      </svg>
+      <span class="inline-flex items-center gap-1.5 bg-white text-amber text-xs font-dm font-medium rounded-pill px-4 py-2 shadow-sm" style="border:1px solid rgba(245,158,11,0.3)">
+        ⏸ Snoozed — 2:00 PM
+      </span>
+    </div>
+
+    <div class="hidden md:block absolute -left-8 bottom-0">
+      <span class="inline-flex items-center gap-1.5 bg-white text-coral text-xs font-dm font-medium rounded-pill px-4 py-2 shadow-sm" style="border:1px solid rgba(251,113,133,0.3)">
+        ✗ Missed — 10:00 PM
+      </span>
+    </div>
+
+    <span class="inline-block bg-coral text-white font-dm font-semibold text-xs uppercase tracking-wide rounded-pill px-4 py-2 mb-6">
+      Coming Soon
+    </span>
+
+    <h1 class="font-lora font-semibold text-4xl md:text-5xl text-ink mb-5">
+      Built for the medication schedules big apps ignore
+    </h1>
+
+    <p class="font-dm text-slatetext text-lg mb-9 max-w-xl mx-auto">
+      Feel remembered. Feel important. Your health matters here.
+    </p>
+
+    <form id="heroForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" novalidate>
+      <input
+        type="email"
+        id="heroEmail"
+        required
+        placeholder="you@email.com"
+        aria-label="Email address"
+        class="flex-1 font-dm text-sm rounded-pill border border-slate300 px-5 py-3.5 bg-white focus:border-teal outline-none"
+      >
+      <button type="submit" class="font-dm font-semibold text-sm text-white bg-teal rounded-pill px-6 py-3.5 whitespace-nowrap hover:opacity-90 transition-opacity">
+        Join the waitlist →
+      </button>
+    </form>
+    <p id="heroError" class="hidden text-coral text-xs font-dm mt-2">Enter a valid email address</p>
+
+    <p class="font-dm text-xs text-slatetext mt-5">
+      Link in bio · <span class="text-coral">@coldtech_ltd</span>
+    </p>
+  </div>
+
+  <svg class="absolute left-1/2 -translate-x-1/2 bottom-[-40px] h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
+    <path class="dotted-v" d="M8,0 L8,40"/>
+  </svg>
+</section>
+
+<!-- SECTION 2: THREE FEARS -->
+<section class="relative bg-navy py-20 md:py-28">
+  <svg class="absolute left-1/2 -translate-x-1/2 top-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
+    <path class="dotted-v" d="M8,0 L8,40"/>
+  </svg>
+
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <span class="block font-dm font-semibold text-xs text-mint uppercase tracking-widest mb-4">
+        We Know The Feeling
+      </span>
+      <h2 class="font-lora font-semibold text-3xl md:text-4xl text-white">
+        The moments no reminder app was built for
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="reveal bg-ink border border-cardline rounded-xl2 p-8">
+        <div class="text-coral text-2xl mb-5">◐</div>
+        <h3 class="font-lora font-semibold text-white text-lg mb-3">Did I actually take it?</h3>
+        <p class="font-dm text-muted text-sm">Notifications that don't fire. Alarms you sleep through. The 2am uncertainty that never fully goes away.</p>
+      </div>
+
+      <div class="reveal bg-ink border border-cardline rounded-xl2 p-8">
+        <div class="text-teal text-2xl mb-5">◐</div>
+        <h3 class="font-lora font-semibold text-white text-lg mb-3">Every 8 hours isn't 3 times a day</h3>
+        <p class="font-dm text-muted text-sm">Mondays and Thursdays. Bi-weekly injections. Real schedules don't fit inside default settings.</p>
+      </div>
+
+      <div class="reveal bg-ink border border-cardline rounded-xl2 p-8">
+        <div class="text-amber text-2xl mb-5">◐</div>
+        <h3 class="font-lora font-semibold text-white text-lg mb-3">Missing doses has consequences</h3>
+        <p class="font-dm text-muted text-sm">Not just a bad day. Bleeds. Pain. A doctor telling you the treatment isn't working — because you couldn't stick to the schedule.</p>
+      </div>
+    </div>
+  </div>
+
+  <svg class="absolute left-1/2 -translate-x-1/2 bottom-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
+    <path class="dotted-v" d="M8,0 L8,40"/>
+  </svg>
+</section>
+
+<!-- SECTION 3: FOUNDER TRUST CARD -->
+<section class="relative bg-cream py-20 md:py-28">
+  <svg class="absolute left-1/2 -translate-x-1/2 top-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
+    <path class="dotted-v" d="M8,0 L8,40"/>
+  </svg>
+
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="reveal bg-white rounded-xl2 p-8 md:p-10 flex flex-col md:flex-row gap-8 items-center" style="box-shadow: 0 8px 40px rgba(0,0,0,0.08);">
+      <div class="w-[120px] h-[120px] rounded-full bg-slate200 flex-shrink-0"></div>
+      <div>
+        <span class="block font-dm font-semibold text-xs text-coral uppercase tracking-widest mb-3">
+          Why This Exists
+        </span>
+        <h3 class="font-lora font-semibold text-ink text-2xl mb-2">David</h3>
+        <p class="font-dm text-slatetext text-sm mb-4">Builder. Living with hemophilia. Re-Med founder.</p>
+        <p class="font-dm text-ink text-sm mb-5">
+          David was carried out of a work event because he missed his medication. He tried every app. None of them understood his schedule. So he built Re-Med — because if he didn't, he'd never have it.
+        </p>
+        <!-- Replace # with the URL of the Day 2 post once published -->
+        <a href="#" class="font-dm font-semibold text-coral text-sm hover:underline">Read the full story →</a>
+      </div>
+    </div>
+  </div>
+
+  <svg class="absolute left-1/2 -translate-x-1/2 bottom-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
+    <path class="dotted-v" d="M8,0 L8,40"/>
+  </svg>
+</section>
+
+<!-- SECTION 4: MISSION -->
+<section class="relative bg-navy py-20 md:py-28">
+  <svg class="absolute left-1/2 -translate-x-1/2 top-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
+    <path class="dotted-v" d="M8,0 L8,40"/>
+  </svg>
+
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal relative">
+        <svg class="hidden md:block absolute -right-6 top-0 h-full w-4" viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="dotted-v" d="M8,0 L8,100"/>
+        </svg>
+        <span class="block font-dm font-semibold text-xs text-mint uppercase tracking-widest mb-4">
+          Our Mission
+        </span>
+        <h2 class="font-lora font-semibold text-3xl md:text-4xl text-white mb-5">
+          Not just reminders. Recognition.
+        </h2>
+        <div class="w-12 h-[3px] bg-coral mb-6"></div>
+        <p class="font-dm text-muted text-base mb-5">
+          Every person managing a serious illness already knows what they need to do. They don't need a lecture. They need a system that works the way their actual schedule works — with flexible intervals, intelligent suggestions based on their condition, and reminders that actually fire.
+        </p>
+        <p class="font-dm text-muted text-base">
+          Re-Med was built by someone who lives this. That's not a marketing line. That's the whole reason it exists.
+        </p>
+      </div>
+
+      <div class="reveal bg-ink rounded-xl2 h-72 md:h-full min-h-[280px]"></div>
+    </div>
+  </div>
+
+  <svg class="absolute left-1/2 -translate-x-1/2 bottom-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
+    <path class="dotted-v" d="M8,0 L8,40"/>
+  </svg>
+</section>
+
+<!-- SECTION 5: WAITLIST CLOSE -->
+<section id="waitlist" class="relative bg-cream py-20 md:py-28">
+  <svg class="absolute left-1/2 -translate-x-1/2 top-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
+    <path class="dotted-v" d="M8,0 L8,40"/>
+  </svg>
+
+  <div class="max-w-xl mx-auto px-6 text-center reveal">
+    <h2 class="font-lora font-semibold text-3xl md:text-4xl text-ink mb-4">
+      If this is your life, follow along.
+    </h2>
+    <p class="font-dm text-slatetext text-base mb-9">
+      Be the first to know when Re-Med launches. No spam. Just updates from the team building it.
+    </p>
+
+    <form id="closeForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" novalidate>
+      <input
+        type="email"
+        id="closeEmail"
+        required
+        placeholder="you@email.com"
+        aria-label="Email address"
+        class="flex-1 font-dm text-sm rounded-pill border border-slate300 px-5 py-3.5 bg-white focus:border-teal outline-none"
+      >
+      <button type="submit" class="font-dm font-semibold text-sm text-white bg-teal rounded-pill px-6 py-3.5 whitespace-nowrap hover:opacity-90 transition-opacity">
+        Join the waitlist →
+      </button>
+    </form>
+    <p id="closeError" class="hidden text-coral text-xs font-dm mt-2">Enter a valid email address</p>
+
+    <p class="font-dm text-sm text-ink font-medium mt-6">Feel remembered. Feel important. Your health matters here.</p>
+
+    <div class="font-dm font-semibold text-base mt-10">
+      <span class="text-teal">Re</span><span class="text-coral">-</span><span class="text-teal">Med</span>
+    </div>
+  </div>
+
+  <div class="flex justify-center mt-10">
+    <svg class="h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
+      <path class="dotted-v" d="M8,0 L8,30"/>
+      <circle cx="8" cy="34" r="5" fill="#0F766E"/>
+    </svg>
+  </div>
+</section>
+
+<script>
+  // ==== CONFIG ====
+  // Replace with your actual Google Form "formResponse" action URL.
+  // e.g. https://docs.google.com/forms/d/e/XXXXXXXXXXXXXXXX/formResponse
+  const GOOGLE_FORM_ACTION_URL = "YOUR_GOOGLE_FORM_ACTION_URL";
+  // Replace with the entry.XXXXXXX field name for the email question in your form.
+  const GOOGLE_FORM_EMAIL_FIELD = "entry.000000000";
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function wireForm(formId, emailId, errorId) {
+    const form = document.getElementById(formId);
+    const emailInput = document.getElementById(emailId);
+    const errorEl = document.getElementById(errorId);
+    const button = form.querySelector('button');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+
+      if (!isValidEmail(email)) {
+        errorEl.classList.remove('hidden');
+        emailInput.classList.add('border-coral');
+        return;
+      }
+      errorEl.classList.add('hidden');
+      emailInput.classList.remove('border-coral');
+
+      const formData = new FormData();
+      formData.append(GOOGLE_FORM_EMAIL_FIELD, email);
+
+      // Google Forms blocks CORS for cross-origin fetch reads, so this request
+      // is sent in no-cors mode. That means the browser CANNOT confirm whether
+      // the submission actually succeeded server-side — this is a known
+      // limitation of posting to Google Forms directly from client-side JS.
+      fetch(GOOGLE_FORM_ACTION_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formData
+      }).catch(function () {
+        // no-cors responses are opaque; errors here are usually network-level only
+      });
+
+      button.textContent = "You're on the list ✓";
+      button.classList.remove('bg-teal');
+      button.style.backgroundColor = '#22C55E';
+      emailInput.disabled = true;
+    });
+  }
+
+  wireForm('heroForm', 'heroEmail', 'heroError');
+  wireForm('closeForm', 'closeEmail', 'closeError');
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
