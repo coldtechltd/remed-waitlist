@@ -2,19 +2,21 @@
 <html lang="en">
 <head>
 <!--
-  SEO tags below point at https://re-med.netlify.app/ and the waitlist forms post to the
+  SEO tags below point at https://re-med.netlify.app/ and the waitlist form posts to the
   "ReMed Waitlist" Google Form (https://forms.gle/gyChyMziBiiUw3tV6). If either the domain
   or the form's questions change, update the meta/OG/JSON-LD tags here and the
   GOOGLE_FORM_ACTION_URL / GOOGLE_FORM_FIELDS config near the bottom of this file.
+
+  Layout follows the "ReMed Showcase v2" design (claude.ai/design project b334c5cb…).
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- Primary SEO -->
-<title>Re-Med — Medication Reminders Built for Real, Complex Schedules</title>
-<meta name="description" content="Re-Med is a medication reminder app for the schedules big apps ignore: alternating days, bi-weekly injections, and doses that can't be missed. Join the waitlist.">
-<meta name="keywords" content="medication reminder app, pill reminder, dosage tracker, chronic illness app, hemophilia medication reminder, medication adherence, waitlist">
-<meta name="author" content="Re-Med by Coldtech Ltd">
+<title>ReMed — Medication Reminders Built for Real, Complex Schedules</title>
+<meta name="description" content="ReMed reminds you when it's time, tracks every dose you take, and warns you before you run out — built for people managing complex, long-term treatment. Join the waitlist.">
+<meta name="keywords" content="medication reminder app, pill reminder, dosage tracker, chronic illness app, hemophilia medication reminder, medication adherence, refill reminder, waitlist">
+<meta name="author" content="ReMed by Coldtech Ltd">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0F766E">
 <link rel="canonical" href="https://re-med.netlify.app/">
@@ -30,22 +32,22 @@
 <!-- Open Graph / Facebook / LinkedIn -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://re-med.netlify.app/">
-<meta property="og:site_name" content="Re-Med">
+<meta property="og:site_name" content="ReMed">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Re-Med — Medication Reminders Built for Real, Complex Schedules">
-<meta property="og:description" content="Re-Med is a medication reminder app for the schedules big apps ignore: alternating days, bi-weekly injections, and doses that can't be missed. Join the waitlist.">
+<meta property="og:title" content="ReMed — Your medications, handled.">
+<meta property="og:description" content="ReMed reminds you when it's time, tracks every dose you take, and warns you before you run out — built for people managing complex, long-term treatment. Join the waitlist.">
 <meta property="og:image" content="https://re-med.netlify.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Re-Med — Built for the medication schedules big apps ignore">
+<meta property="og:image:alt" content="ReMed — Built for the medication schedules big apps ignore">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://re-med.netlify.app/">
-<meta name="twitter:title" content="Re-Med — Medication Reminders Built for Real, Complex Schedules">
-<meta name="twitter:description" content="Re-Med is a medication reminder app for the schedules big apps ignore: alternating days, bi-weekly injections, and doses that can't be missed. Join the waitlist.">
+<meta name="twitter:title" content="ReMed — Your medications, handled.">
+<meta name="twitter:description" content="ReMed reminds you when it's time, tracks every dose you take, and warns you before you run out — built for people managing complex, long-term treatment. Join the waitlist.">
 <meta name="twitter:image" content="https://re-med.netlify.app/og-image.png">
-<meta name="twitter:image:alt" content="Re-Med — Built for the medication schedules big apps ignore">
+<meta name="twitter:image:alt" content="ReMed — Built for the medication schedules big apps ignore">
 <meta name="twitter:site" content="@coldtech_ltd">
 
 <!-- Structured data -->
@@ -53,7 +55,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "Re-Med",
+  "name": "ReMed",
   "url": "https://re-med.netlify.app/",
   "logo": "https://re-med.netlify.app/logo.png",
   "sameAs": [
@@ -65,10 +67,10 @@
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "name": "Re-Med",
+  "name": "ReMed",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "iOS, Android",
-  "description": "Medication reminder app built for real, complex dosage schedules — flexible intervals, reliable push reminders, and dose tracking.",
+  "description": "Medication reminder app built for real, complex dosage schedules — flexible intervals, reliable push reminders, dose tracking and refill alerts.",
   "image": "https://re-med.netlify.app/og-image.png",
   "offers": {
     "@type": "Offer",
@@ -81,355 +83,808 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          teal: '#0F766E',
-          coral: '#FB7185',
-          cream: '#FAF7F2',
-          navy: '#0F172A',
-          ink: '#1E293B',
-          muted: '#94A3B8',
-          amber: '#F59E0B',
-          mint: '#6EE7B7',
-          cardline: '#334155',
-          bloblight: '#CCFBF1',
-          slate200: '#E2E8F0',
-          slate300: '#CBD5E1',
-          slatetext: '#64748B',
-        },
-        fontFamily: {
-          lora: ['Poppins', 'sans-serif'],
-          dm: ['Poppins', 'sans-serif'],
-        },
-        borderRadius: {
-          xl2: '24px',
-          pill: '50px',
-        }
-      }
-    }
-  }
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Lora:ital@1&display=swap" rel="stylesheet">
+
 <style>
+  :root {
+    --teal: #0F766E;
+    --coral: #FB7185;
+    --coral-deep: #F43F5E;
+    --cream: #FAF7F2;
+    --navy: #0F172A;
+    --slate-700: #475569;
+    --slate-500: #64748B;
+    --slate-400: #94A3B8;
+    --mint: #6EE7B7;
+    --green: #22C55E;
+    --green-deep: #16A34A;
+    --amber: #F59E0B;
+    --line: #EDE8E0;
+    --line-strong: #E7E2D9;
+    --sand: #F1EDE6;
+    --error: #E11D48;
+    --poppins: 'Poppins', sans-serif;
+    --dm: 'DM Sans', sans-serif;
+    --lora: 'Lora', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { font-family: 'Poppins', sans-serif; line-height: 1.65; color: #1E293B; background:#FAF7F2; overflow-x:hidden; }
-  h1, h2, .font-headline { font-family: 'Poppins', sans-serif; line-height: 1.3; }
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity: 1; transform: translateY(0); }
+  body { margin: 0; background: var(--cream); font-family: var(--dm); color: var(--navy); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  a { color: var(--teal); }
+  button { font: inherit; }
+  input::placeholder { color: var(--slate-400); }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+
+  @keyframes rmPing { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.4); opacity: 0; } }
+  @keyframes rmFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes rmFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes rmPop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+  @keyframes rmSpin { to { transform: rotate(360deg); } }
+  @keyframes rmFill { from { width: 0%; } to { width: 100%; } }
+  @keyframes rmWiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(4deg); } }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  .section { padding-top: 96px; padding-bottom: 96px; }
+  .band { background: #FFFFFF; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: center; }
+  .stack { display: flex; flex-direction: column; }
+
+  .eyebrow { font: italic 400 20px var(--lora); color: var(--teal); }
+  .h2 { margin: 0; font: 700 clamp(30px, 4vw, 42px)/1.15 var(--poppins); color: var(--navy); letter-spacing: -1px; text-wrap: balance; }
+  .section-head { display: flex; flex-direction: column; gap: 12px; max-width: 620px; }
+  .body { font: 400 16px/1.55 var(--dm); color: var(--slate-700); }
+  .card-title { font: 600 20px var(--poppins); color: var(--navy); }
+
+  /* ---------- header ---------- */
+  .site-header { position: sticky; top: 0; z-index: 20; background: rgba(250, 247, 242, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(231, 226, 217, 0.7); }
+  .site-header .wrap { padding-top: 14px; padding-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand svg { transition: transform 0.4s ease; }
+  .brand:hover svg { transform: rotate(-12deg); }
+  .brand-word { font: 600 22px var(--poppins); color: var(--navy); letter-spacing: -0.5px; }
+  .brand-word span { color: var(--teal); }
+  .site-nav { display: flex; align-items: center; gap: 22px; }
+  .nav-link { font: 500 15px var(--dm); color: var(--slate-700); text-decoration: none; transition: color 0.2s; }
+  .nav-link:hover { color: var(--teal); }
+  .nav-cta { font: 600 15px var(--poppins); color: #FFFFFF; background: var(--teal); padding: 10px 18px; border-radius: 999px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap; }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(15, 118, 110, 0.3); color: #FFFFFF; }
+  .nav-cta:active { transform: scale(0.97); }
+  @media (max-width: 640px) { .nav-link { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero { padding-top: 56px; padding-bottom: 88px; }
+  .hero-copy { gap: 22px; }
+  .soon-pill { display: flex; align-items: center; gap: 10px; align-self: flex-start; background: rgba(251, 113, 133, 0.12); padding: 7px 14px; border-radius: 999px; }
+  .ping { position: relative; width: 8px; height: 8px; }
+  .ping span { position: absolute; inset: 0; border-radius: 999px; background: var(--coral); }
+  .ping span:first-child { animation: rmPing 1.6s ease-out infinite; }
+  .soon-pill b { font: 700 13px var(--dm); color: #BE123C; letter-spacing: 0.3px; }
+  .hero h1 { margin: 0; font: 700 clamp(40px, 6vw, 64px)/1.05 var(--poppins); color: var(--navy); letter-spacing: -1.5px; text-wrap: balance; }
+  .hero h1 span { color: var(--teal); }
+  .tagline { font: italic 400 22px var(--lora); color: var(--teal); }
+  .lede { margin: 0; max-width: 480px; font: 400 18px/1.6 var(--dm); color: var(--slate-700); text-wrap: pretty; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .btn-coral { height: 56px; padding: 0 28px; border-radius: 18px; background: var(--coral); box-shadow: 0 10px 24px rgba(251, 113, 133, 0.35); display: flex; align-items: center; gap: 8px; text-decoration: none; font: 600 18px var(--poppins); color: #FFFFFF; transition: transform 0.2s, box-shadow 0.2s; }
+  .btn-coral:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(251, 113, 133, 0.45); color: #FFFFFF; }
+  .btn-coral:active, .btn-ghost:active { transform: scale(0.97); }
+  .btn-ghost { height: 56px; padding: 0 24px; border-radius: 18px; background: #FFFFFF; border: 1.5px solid var(--line-strong); display: flex; align-items: center; text-decoration: none; font: 600 16px var(--dm); color: var(--teal); transition: border-color 0.2s, transform 0.2s; }
+  .btn-ghost:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .hint { display: flex; align-items: center; gap: 8px; font: 500 14px var(--dm); color: var(--slate-500); }
+  .hint b { color: var(--navy); }
+
+  .phone-stage { display: flex; justify-content: center; position: relative; }
+  .halo { position: absolute; max-width: 100%; border-radius: 999px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .halo-fill { width: 520px; height: 520px; background: rgba(15, 118, 110, 0.07); }
+  .halo-ring { width: 400px; height: 400px; max-width: 80%; border: 1.5px dashed rgba(15, 118, 110, 0.25); }
+
+  .float-toast { position: absolute; z-index: 3; top: 90px; left: 0; opacity: 0; transform: translateX(-24px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.2,.9,.3,1.2); pointer-events: none; }
+  .float-toast.show { opacity: 1; transform: none; }
+  .float-toast > div { animation: rmFloat 4s ease-in-out infinite; background: #FFFFFF; border-radius: 18px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14); padding: 12px 16px; display: flex; align-items: center; gap: 12px; width: 240px; }
+  .toast-icon { width: 38px; height: 38px; border-radius: 12px; background: var(--teal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .toast-icon svg { animation: rmWiggle 1.2s ease-in-out 1s 2; }
+  .float-done { position: absolute; z-index: 3; bottom: 110px; right: 0; opacity: 0; transform: scale(0.6); transition: opacity 0.4s ease, transform 0.5s cubic-bezier(.2,.9,.3,1.4); pointer-events: none; }
+  .float-done.show { opacity: 1; transform: scale(1); }
+  .float-done > div { background: #FFFFFF; border-radius: 999px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14); padding: 10px 16px 10px 10px; display: flex; align-items: center; gap: 10px; font: 700 14px var(--dm); color: var(--navy); }
+  .check-dot { width: 30px; height: 30px; border-radius: 999px; background: rgba(34, 197, 94, 0.15); display: flex; align-items: center; justify-content: center; }
+
+  /* ---------- iOS device frame (from ios-frame.jsx) ---------- */
+  .device-zoom { position: relative; z-index: 2; zoom: 0.82; }
+  .device-zoom.tour-zoom { zoom: 0.8; }
+  @media (max-width: 440px) { .device-zoom, .device-zoom.tour-zoom { zoom: 0.72; } }
+  @media (max-width: 360px) { .device-zoom, .device-zoom.tour-zoom { zoom: 0.64; } }
+  .device { width: 402px; height: 874px; border-radius: 48px; overflow: hidden; position: relative; background: var(--cream); box-shadow: 0 40px 80px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.12); font-family: var(--dm); }
+  .device-island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 126px; height: 37px; border-radius: 24px; background: #000; z-index: 50; }
+  .device-status { position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: flex; gap: 154px; align-items: center; justify-content: center; padding: 21px 24px 19px; }
+  .device-status > div { flex: 1; height: 22px; display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .device-status time { font: 590 17px/22px -apple-system, "SF Pro", system-ui, sans-serif; color: #000; }
+  .device-screen { height: 100%; }
+  .device-home { position: absolute; bottom: 0; left: 0; right: 0; z-index: 60; height: 34px; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 8px; pointer-events: none; }
+  .device-home span { width: 139px; height: 5px; border-radius: 100px; background: rgba(0,0,0,0.25); }
+
+  /* ---------- in-phone app UI ---------- */
+  .app-card { background: #FFFFFF; border-radius: 20px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); }
+  .app-title { font: 700 30px var(--poppins); color: var(--navy); letter-spacing: -0.5px; }
+  .app-sub { font: 400 15px var(--dm); color: var(--slate-500); margin-top: 2px; }
+  .app-muted { font: 400 13px var(--dm); color: var(--slate-500); }
+  .app-strong { font: 600 16px var(--poppins); color: var(--navy); }
+  .round-btn { width: 44px; height: 44px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); display: flex; align-items: center; justify-content: center; }
+  .week { display: flex; gap: 8px; }
+  .week div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 0; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--line); }
+  .week small { font: 600 10px var(--dm); color: var(--slate-400); letter-spacing: 0.5px; }
+  .week b { font: 600 17px var(--poppins); color: var(--navy); }
+  .week .today { background: var(--teal); border-color: var(--teal); box-shadow: 0 6px 14px rgba(15, 118, 110, 0.3); }
+  .week .today small { color: rgba(255,255,255,0.75); }
+  .week .today b { color: #FFFFFF; }
+  .legend { display: flex; align-items: center; gap: 6px; font: 500 13px var(--dm); color: var(--slate-700); }
+  .legend i { width: 8px; height: 8px; border-radius: 999px; }
+  .badge { color: #FFFFFF; font: 700 13px var(--dm); padding: 5px 12px; border-radius: 999px; }
+  .pop { animation: rmPop 0.45s ease both; }
+  .fade { animation: rmFade 0.4s ease both; }
+  .dose-btn { cursor: pointer; border: none; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px var(--poppins); transition: transform 0.15s, filter 0.2s; }
+  .dose-btn:active { transform: scale(0.96); }
+  .dose-btn.take { flex: 1; background: var(--green); color: #FFFFFF; }
+  .dose-btn.take:hover { filter: brightness(1.05); }
+  .dose-btn.snooze { width: 110px; background: rgba(245, 158, 11, 0.14); color: #B45309; }
+  .dose-btn.undo { flex: 1; border: 1.5px solid rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.1); color: #15803D; }
+  .tabbar { display: flex; justify-content: space-around; padding: 12px 8px 28px; background: #FFFFFF; border-top: 1px solid var(--line); }
+  .tabbar div { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 70px; font: 500 11px var(--dm); color: var(--slate-400); }
+  .tabbar .on { font-weight: 600; color: var(--teal); }
+  .chip { padding: 10px 16px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid var(--line-strong); font: 500 14px var(--dm); color: var(--slate-500); }
+  .chip.on { background: var(--teal); border-color: var(--teal); font-weight: 600; color: #FFFFFF; }
+  .field-box { background: #FFFFFF; border: 1.5px solid var(--line-strong); border-radius: 14px; padding: 13px 16px; font: 400 15px var(--dm); color: var(--slate-500); }
+  .segmented { display: flex; background: var(--sand); border-radius: 14px; padding: 4px; gap: 4px; }
+  .bar { height: 6px; border-radius: 999px; background: var(--sand); overflow: hidden; }
+  .bar > div { height: 6px; border-radius: 999px; background: var(--teal); }
+  .bubble-me { align-self: flex-end; max-width: 78%; background: var(--teal); color: #FFFFFF; border-radius: 20px 20px 6px 20px; padding: 12px 16px; font: 400 15px/1.45 var(--dm); }
+  .bubble-ai { align-self: flex-start; max-width: 84%; background: #FFFFFF; color: var(--navy); border-radius: 20px 20px 20px 6px; padding: 12px 16px; font: 400 15px/1.45 var(--dm); box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); }
+  .typing span { width: 7px; height: 7px; border-radius: 999px; background: var(--slate-400); animation: rmFloat 1s ease-in-out infinite; }
+  .typing span:nth-child(2) { animation-delay: 0.15s; }
+  .typing span:nth-child(3) { animation-delay: 0.3s; }
+
+  /* ---------- problem ---------- */
+  .problem { background: var(--teal); position: relative; overflow: hidden; }
+  .problem::before, .problem::after { content: ""; position: absolute; border-radius: 999px; background: rgba(255, 255, 255, 0.05); }
+  .problem::before { top: -140px; right: -120px; width: 380px; height: 380px; }
+  .problem::after { bottom: -180px; left: -120px; width: 420px; height: 420px; }
+  .problem .split { position: relative; z-index: 1; gap: 56px; }
+  .stat-card { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 14px; }
+
+  /* ---------- cards ---------- */
+  .grid { display: grid; gap: 20px; }
+  .card { background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(15, 23, 42, 0.09); }
+  .card.dark { background: var(--navy); box-shadow: none; }
+  .card.dark:hover { box-shadow: 0 16px 34px rgba(15, 23, 42, 0.25); }
+  .step-num { width: 44px; height: 44px; border-radius: 14px; background: var(--teal); display: flex; align-items: center; justify-content: center; font: 700 18px var(--poppins); color: #FFFFFF; }
+  .feat-icon { width: 52px; height: 52px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+  .who-card { border-radius: 24px; padding: 28px; background: var(--cream); display: flex; flex-direction: column; gap: 10px; border: 1.5px solid transparent; transition: border-color 0.25s; }
+  .who-card:hover { border-color: var(--teal); }
+
+  /* ---------- tour ---------- */
+  .tour-tab { cursor: pointer; text-align: left; border: 1.5px solid var(--line); background: #FFFFFF; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+  .tour-tab:hover { border-color: #B9B1A3; transform: translateX(4px); }
+  .tour-tab .t-label { font: 600 18px var(--poppins); color: var(--navy); }
+  .tour-tab .t-desc { display: none; font: 400 15px/1.55 var(--dm); color: var(--slate-700); }
+  .tour-tab .t-bar { display: none; position: absolute; left: 0; bottom: 0; height: 3px; background: var(--teal); }
+  .tour-tab.on { border-color: var(--teal); background: var(--cream); transform: none; }
+  .tour-tab.on .t-label { color: var(--teal); }
+  .tour-tab.on .t-desc { display: block; }
+  .tour-tab.on .t-bar.run { display: block; animation: rmFill 5s linear both; }
+
+  /* ---------- waitlist form ---------- */
+  .form-card { background: #FFFFFF; border-radius: 28px; box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08); padding: clamp(22px, 4vw, 36px); }
+  .form-label { font: 600 15px var(--poppins); color: var(--navy); }
+  .form-label em { font-style: normal; color: var(--coral); }
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .input-wrap { position: relative; }
+  .input { width: 100%; background: #FFFFFF; border: 1.5px solid var(--line-strong); border-radius: 14px; padding: 14px 16px; font: 400 16px var(--dm); color: var(--navy); outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+  .input-wrap .input { padding-right: 44px; }
+  .input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12); }
+  .input.invalid { border-color: var(--error); }
+  .input-ok { position: absolute; right: 14px; top: 50%; margin-top: -10px; animation: rmPop 0.35s ease both; }
+  .err { font: 500 13px var(--dm); color: var(--error); animation: rmFade 0.25s ease both; }
+  .pill-opt { cursor: pointer; padding: 11px 18px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: #FFFFFF; font: 500 14px var(--dm); color: var(--slate-500); transition: border-color 0.2s, color 0.2s, transform 0.15s; }
+  .pill-opt:hover { border-color: var(--teal); color: var(--teal); }
+  .pill-opt:active { transform: scale(0.95); }
+  .pill-opt.sm { padding: 8px 14px; font-size: 13px; }
+  .pill-opt[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: #FFFFFF; font-weight: 600; box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25); animation: rmPop 0.3s ease both; }
+  .pill-opt.sm[aria-pressed="true"] { box-shadow: none; }
+  .seg-opt { flex: 1; cursor: pointer; height: 44px; border: none; border-radius: 11px; background: transparent; font: 500 15px var(--dm); color: var(--slate-500); transition: background 0.2s; }
+  .seg-opt:hover { background: rgba(255, 255, 255, 0.6); }
+  .seg-opt[aria-pressed="true"] { background: var(--teal); box-shadow: 0 3px 8px rgba(15, 118, 110, 0.25); font-weight: 600; color: #FFFFFF; }
+  .submit-btn { cursor: pointer; height: 56px; border: none; border-radius: 16px; background: var(--coral); box-shadow: 0 8px 20px rgba(251, 113, 133, 0.35); display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 4px; font: 600 17px var(--poppins); color: #FFFFFF; transition: transform 0.15s, box-shadow 0.2s, background 0.2s; }
+  .submit-btn:hover { background: var(--coral-deep); box-shadow: 0 12px 26px rgba(244, 63, 94, 0.4); }
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn:disabled { cursor: default; }
+  .spinner { width: 20px; height: 20px; border-radius: 999px; border: 2.5px solid rgba(255, 255, 255, 0.4); border-top-color: #FFFFFF; animation: rmSpin 0.7s linear infinite; }
+
+  /* ---------- scroll reveal ---------- */
+  .js [data-reveal] { opacity: 0; translate: 0 24px; transition: opacity 0.7s ease var(--rd, 0ms), translate 0.7s cubic-bezier(.2,.8,.2,1) var(--rd, 0ms), transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s; }
+  .js [data-reveal].in { opacity: 1; translate: 0 0; }
+  [data-reveal="2"] { --rd: 90ms; }
+  [data-reveal="3"] { --rd: 180ms; }
+  [data-reveal="4"] { --rd: 270ms; }
+
   @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
-    * { animation: none !important; }
-  }
-  input:focus-visible, button:focus-visible, a:focus-visible {
-    outline: 2px solid #FB7185;
-    outline-offset: 2px;
-  }
-  .dotted-v {
-    stroke: #CBD5E1;
-    stroke-width: 2;
-    stroke-dasharray: 4 6;
-    fill: none;
+    html { scroll-behavior: auto; }
+    .js [data-reveal] { opacity: 1; translate: none; transition: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
-<body id="top" class="bg-cream">
+<body>
 
-<!-- NAV -->
-<nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-6 relative z-20">
-  <a href="#top" class="flex items-center gap-2.5 font-dm font-semibold text-lg" aria-label="Re-Med home">
-    <img src="logo.png" alt="Re-Med logo" width="32" height="32" class="h-8 w-8 rounded-lg" fetchpriority="high">
-    <span><span class="text-teal">Re</span><span class="text-coral">-</span><span class="text-teal">Med</span></span>
-  </a>
-  <a href="#waitlist" class="font-dm font-medium text-sm text-teal border border-teal rounded-pill px-5 py-2 hover:bg-teal hover:text-white transition-colors">
-    Join waitlist
-  </a>
-</nav>
-
-<!-- SECTION 1: HERO -->
-<section class="relative max-w-6xl mx-auto px-6 pt-8 pb-24 md:pb-32 overflow-visible">
-
-  <!-- blob background -->
-  <svg class="absolute -z-10 top-[-60px] left-1/2 -translate-x-1/2 w-[900px] max-w-none opacity-70" viewBox="0 0 900 600" aria-hidden="true">
-    <path fill="#CCFBF1" d="M243,72 C349,10 522,-6 634,55 C746,116 793,239 771,349 C749,459 656,556 538,580 C420,604 278,554 191,472 C104,390 30,276 62,187 C94,98 137,134 243,72 Z"/>
-  </svg>
-
-  <div class="relative text-center max-w-3xl mx-auto pt-10">
-
-    <!-- floating dose chips -->
-    <div class="hidden md:block absolute -left-16 top-4">
-      <svg class="absolute left-1/2 top-full h-16 w-40 -translate-x-1/2" viewBox="0 0 160 64" aria-hidden="true">
-        <path class="dotted-v" d="M80,0 C80,30 40,20 20,60"/>
+<header class="site-header">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="ReMed home">
+      <svg width="36" height="36" viewBox="0 0 96 96" aria-hidden="true">
+        <g transform="rotate(-32 48 52) translate(-2 30)">
+          <path d="M22 0 H46 V44 H22 A22 22 0 0 1 22 0 Z" fill="#0F766E"/>
+          <path d="M54 0 H78 A22 22 0 0 1 78 44 H54 Z" fill="#0F766E"/>
+        </g>
+        <circle cx="70" cy="24" r="18" fill="#FB7185"/>
+        <path d="M70 14 a7.5 7.5 0 0 1 7.5 7.5 v4.5 l2.8 4 h-20.6 l2.8 -4 v-4.5 a7.5 7.5 0 0 1 7.5 -7.5 Z" fill="#FFFFFF"/>
+        <circle cx="70" cy="33" r="2.6" fill="#FFFFFF"/>
       </svg>
-      <span class="inline-flex items-center gap-1.5 bg-white text-teal text-xs font-dm font-medium rounded-pill px-4 py-2 shadow-sm border border-teal/20">
-        ✓ Taken — 8:00 AM
-      </span>
-    </div>
-
-    <div class="hidden md:block absolute -right-20 top-0">
-      <svg class="absolute left-1/2 top-full h-20 w-40 -translate-x-1/2" viewBox="0 0 160 80" aria-hidden="true">
-        <path class="dotted-v" d="M80,0 C80,35 120,25 140,70"/>
-      </svg>
-      <span class="inline-flex items-center gap-1.5 bg-white text-amber text-xs font-dm font-medium rounded-pill px-4 py-2 shadow-sm" style="border:1px solid rgba(245,158,11,0.3)">
-        ⏸ Snoozed — 2:00 PM
-      </span>
-    </div>
-
-    <div class="hidden md:block absolute -left-8 bottom-0">
-      <span class="inline-flex items-center gap-1.5 bg-white text-coral text-xs font-dm font-medium rounded-pill px-4 py-2 shadow-sm" style="border:1px solid rgba(251,113,133,0.3)">
-        ✗ Missed — 10:00 PM
-      </span>
-    </div>
-
-    <span class="inline-block bg-coral text-white font-dm font-semibold text-xs uppercase tracking-wide rounded-pill px-4 py-2 mb-6">
-      Coming Soon
-    </span>
-
-    <h1 class="font-lora font-semibold text-4xl md:text-5xl text-ink mb-5">
-      Built for the medication schedules big apps ignore
-    </h1>
-
-    <p class="font-dm text-slatetext text-lg mb-9 max-w-xl mx-auto">
-      Feel remembered. Feel important. Your health matters here.
-    </p>
-
-    <a href="#waitlist" class="inline-block font-dm font-semibold text-sm text-white bg-teal rounded-pill px-8 py-3.5 hover:opacity-90 transition-opacity">
-      Join the waitlist →
+      <span class="brand-word">Re<span>Med</span></span>
     </a>
-
-    <p class="font-dm text-xs text-slatetext mt-5">
-      Link in bio · <span class="text-coral">@coldtech_ltd</span>
-    </p>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#problem" class="nav-link">Why ReMed</a>
+      <a href="#tour" class="nav-link">Product</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#waitlist" class="nav-cta">Join waitlist</a>
+    </nav>
   </div>
+</header>
 
-  <svg class="absolute left-1/2 -translate-x-1/2 bottom-[-40px] h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
-    <path class="dotted-v" d="M8,0 L8,40"/>
-  </svg>
-</section>
+<main>
 
-<!-- SECTION 2: THREE FEARS -->
-<section class="relative bg-navy py-20 md:py-28">
-  <svg class="absolute left-1/2 -translate-x-1/2 top-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
-    <path class="dotted-v" d="M8,0 L8,40"/>
-  </svg>
-
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-      <span class="block font-dm font-semibold text-xs text-mint uppercase tracking-widest mb-4">
-        We Know The Feeling
-      </span>
-      <h2 class="font-lora font-semibold text-3xl md:text-4xl text-white">
-        The moments no reminder app was built for
-      </h2>
+<!-- HERO -->
+<section id="top" class="wrap hero split">
+  <div data-reveal="1" class="stack hero-copy">
+    <div class="soon-pill">
+      <span class="ping" aria-hidden="true"><span></span><span></span></span>
+      <b>Coming soon to iOS &amp; Android</b>
     </div>
-
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="reveal bg-ink border border-cardline rounded-xl2 p-8">
-        <div class="text-coral text-2xl mb-5">◐</div>
-        <h3 class="font-lora font-semibold text-white text-lg mb-3">Did I actually take it?</h3>
-        <p class="font-dm text-muted text-sm">Notifications that don't fire. Alarms you sleep through. The 2am uncertainty that never fully goes away.</p>
-      </div>
-
-      <div class="reveal bg-ink border border-cardline rounded-xl2 p-8">
-        <div class="text-teal text-2xl mb-5">◐</div>
-        <h3 class="font-lora font-semibold text-white text-lg mb-3">Every 8 hours isn't 3 times a day</h3>
-        <p class="font-dm text-muted text-sm">Mondays and Thursdays. Bi-weekly injections. Real schedules don't fit inside default settings.</p>
-      </div>
-
-      <div class="reveal bg-ink border border-cardline rounded-xl2 p-8">
-        <div class="text-amber text-2xl mb-5">◐</div>
-        <h3 class="font-lora font-semibold text-white text-lg mb-3">Missing doses has consequences</h3>
-        <p class="font-dm text-muted text-sm">Not just a bad day. Bleeds. Pain. A doctor telling you the treatment isn't working — because you couldn't stick to the schedule.</p>
-      </div>
+    <h1>Your medications, <span>handled.</span></h1>
+    <div class="tagline">Never miss a dose.</div>
+    <p class="lede">ReMed reminds you when it's time, tracks every dose you take, and warns you before you run out — built for people managing complex, long-term treatment.</p>
+    <div class="cta-row">
+      <a href="#waitlist" class="btn-coral">
+        Join the waitlist
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#tour" class="btn-ghost">Take the tour</a>
+    </div>
+    <div class="hint">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 C12 5 8 9 8 12 a4 4 0 0 0 8 0 C16 9 12 5 12 5 Z" fill="none" stroke="#0F766E" stroke-width="1.8"/></svg>
+      <span>Try it — tap <b>Mark as taken</b> on the phone.</span>
     </div>
   </div>
 
-  <svg class="absolute left-1/2 -translate-x-1/2 bottom-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
-    <path class="dotted-v" d="M8,0 L8,40"/>
-  </svg>
-</section>
+  <div class="phone-stage">
+    <div class="halo halo-fill" aria-hidden="true"></div>
+    <div class="halo halo-ring" aria-hidden="true"></div>
 
-<!-- SECTION 3: FOUNDER TRUST CARD -->
-<section class="relative bg-cream py-20 md:py-28">
-  <svg class="absolute left-1/2 -translate-x-1/2 top-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
-    <path class="dotted-v" d="M8,0 L8,40"/>
-  </svg>
-
-  <div class="max-w-3xl mx-auto px-6">
-    <div class="reveal bg-white rounded-xl2 p-8 md:p-10 flex flex-col md:flex-row gap-8 items-center" style="box-shadow: 0 8px 40px rgba(0,0,0,0.08);">
-      <img src="david.png" alt="David, Re-Med founder" width="120" height="120" class="w-[120px] h-[120px] rounded-full object-cover flex-shrink-0" loading="lazy">
+    <div id="heroToast" class="float-toast" aria-hidden="true">
       <div>
-        <span class="block font-dm font-semibold text-xs text-coral uppercase tracking-widest mb-3">
-          Why This Exists
-        </span>
-        <h3 class="font-lora font-semibold text-ink text-2xl mb-2">David</h3>
-        <p class="font-dm text-slatetext text-sm mb-4">Builder. Living with hemophilia. Re-Med founder.</p>
-        <p class="font-dm text-ink text-sm mb-5">
-          David was carried out of a work event because he missed his medication. He tried every app. None of them understood his schedule. So he built Re-Med — because if he didn't, he'd never have it.
-        </p>
-        <!-- Replace # with the URL of the Day 2 post once published -->
-        <a href="https://www.linkedin.com/posts/aremu-david-2047051b6_two-coworkers-carried-me-out-of-a-work-event-share-7480700087245996032-NrfO/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADJLVuQBOhe1tZSOVoT-bkYIL7sjez-FuRk" target="_blank" class="font-dm font-semibold text-coral text-sm hover:underline">Read the full story →</a>
+        <div class="toast-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 4 a5 5 0 0 1 5 5 v3 l1.8 2.8 H5.2 L7 12 V9 a5 5 0 0 1 5-5 Z" fill="#FFFFFF"/><circle cx="12" cy="17.5" r="1.6" fill="#FFFFFF"/></svg>
+        </div>
+        <div class="stack" style="gap: 2px; min-width: 0;">
+          <span style="font: 700 11px var(--dm); color: var(--slate-400); letter-spacing: 0.5px;">REMED · NOW</span>
+          <span style="font: 600 14px var(--poppins); color: var(--navy);">Time for Hemlibra</span>
+          <span class="app-muted">1.5 mL · Injection</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="heroDone" class="float-done" aria-hidden="true">
+      <div>
+        <span class="check-dot"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 12.5 L10 16.5 L18 8" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        All doses taken today
+      </div>
+    </div>
+
+    <div class="device-zoom">
+      <div class="device" role="group" aria-label="Interactive preview of the ReMed home screen">
+        <div class="device-island"></div>
+        <div class="device-status" aria-hidden="true">
+          <div><time>9:41</time></div>
+          <div>
+            <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="0.7"/><rect x="4.8" y="5" width="3.2" height="7" rx="0.7"/><rect x="9.6" y="2.5" width="3.2" height="9.5" rx="0.7"/><rect x="14.4" y="0" width="3.2" height="12" rx="0.7"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z"/><path d="M8.5 6.8C9.9 6.8 11.1 7.3 12 8.2L13.1 7.1C11.8 5.9 10.2 5.1 8.5 5.1C6.8 5.1 5.2 5.9 3.9 7.1L5 8.2C5.9 7.3 7.1 6.8 8.5 6.8Z"/><circle cx="8.5" cy="10.5" r="1.5"/></svg>
+            <svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" stroke="#000" stroke-opacity="0.35" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5V8.5C25.8 8.2 26.5 7.2 26.5 6.5C26.5 5.8 25.8 4.8 25 4.5Z" fill-opacity="0.4"/></svg>
+          </div>
+        </div>
+
+        <div class="device-screen stack">
+          <div class="stack" style="flex: 1; gap: 18px; padding: 70px 20px 0;">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+              <div>
+                <div class="app-title">Hello, David</div>
+                <div id="heroGreetSub" class="app-sub">Stay healthy today!</div>
+              </div>
+              <div class="round-btn" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3" fill="none" stroke="#0F766E" stroke-width="1.8"/><line x1="4" y1="10.5" x2="20" y2="10.5" stroke="#0F766E" stroke-width="1.8"/><line x1="8.5" y1="3.5" x2="8.5" y2="7" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/><line x1="15.5" y1="3.5" x2="15.5" y2="7" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+
+            <div class="app-card" style="padding: 20px; display: flex; align-items: center; gap: 18px;">
+              <div style="position: relative; width: 92px; height: 92px;">
+                <svg width="92" height="92" viewBox="0 0 92 92" aria-hidden="true">
+                  <circle cx="46" cy="46" r="40" fill="none" stroke="#E8F0EE" stroke-width="9"/>
+                  <circle id="heroRing" cx="46" cy="46" r="40" fill="none" stroke="#0F766E" stroke-width="9" stroke-linecap="round" stroke-dasharray="125.6 251.2" transform="rotate(-90 46 46)" style="transition: stroke-dasharray 0.8s cubic-bezier(.3,.8,.3,1);"/>
+                </svg>
+                <div class="stack" style="position: absolute; inset: 0; align-items: center; justify-content: center;">
+                  <span class="js-taken" style="font: 600 26px var(--poppins); color: var(--navy); line-height: 1;">1</span>
+                  <span style="font: 500 13px var(--dm); color: var(--slate-400);">of 2</span>
+                </div>
+              </div>
+              <div class="stack" style="gap: 6px;">
+                <div style="font: 600 17px var(--poppins); color: var(--navy);">Today's Progress</div>
+                <div style="font: 400 14px var(--dm); color: var(--slate-500);"><span class="js-taken">1</span> of 2 doses taken</div>
+                <div style="display: flex; gap: 14px; margin-top: 2px;">
+                  <span class="legend"><i style="background: var(--green);"></i><span class="js-taken">1</span> taken</span>
+                  <span class="legend"><i style="background: #F87171;"></i>0 missed</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="week" aria-hidden="true">
+              <div><small>SAT</small><b>4</b></div>
+              <div><small>SUN</small><b>5</b></div>
+              <div><small>MON</small><b>6</b></div>
+              <div class="today"><small>TUE</small><b>7</b></div>
+              <div><small>WED</small><b>8</b></div>
+              <div><small>THU</small><b>9</b></div>
+              <div><small>FRI</small><b>10</b></div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px;">
+              <div style="font: 600 21px var(--poppins); color: var(--navy);">Upcoming Doses</div>
+              <div id="heroRemaining" class="badge" style="background: var(--coral);">1 remaining</div>
+              <div id="heroAllDone" class="badge pop" style="background: var(--green);" hidden>All done</div>
+            </div>
+
+            <div class="app-card" style="padding: 16px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="width: 48px; height: 48px; border-radius: 999px; background: rgba(15, 118, 110, 0.1); display: flex; align-items: center; justify-content: center;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-40 12 12)"><rect x="3" y="8.5" width="18" height="7" rx="3.5" fill="none" stroke="#0F766E" stroke-width="1.8"/><line x1="12" y1="8.5" x2="12" y2="15.5" stroke="#0F766E" stroke-width="1.8"/></g></svg>
+                </div>
+                <div style="flex: 1;">
+                  <div class="app-strong">Hemlibra</div>
+                  <div class="app-muted">1.5 mL · Injection</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; background: rgba(251, 113, 133, 0.12); padding: 6px 12px; border-radius: 999px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 a5 5 0 0 1 5 5 v3 l1.8 2.8 H5.2 L7 12 V9 a5 5 0 0 1 5-5 Z" fill="#FB7185"/><circle cx="12" cy="17.5" r="1.6" fill="#FB7185"/></svg>
+                  <span class="js-dose-time" style="font: 700 13px var(--dm); color: var(--coral);">9:00 AM</span>
+                </div>
+              </div>
+              <div id="heroActions" style="display: flex; gap: 10px; margin-top: 14px;">
+                <button type="button" id="heroTake" class="dose-btn take">Mark as taken</button>
+                <button type="button" id="heroSnooze" class="dose-btn snooze" aria-pressed="false">Snooze</button>
+              </div>
+              <div id="heroTakenRow" style="display: flex; gap: 10px; margin-top: 14px;" hidden>
+                <button type="button" id="heroUndo" class="dose-btn undo">
+                  <svg class="pop" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5 L10 16.5 L18 8" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Taken at <span class="js-dose-time">9:00 AM</span> · Undo
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabbar" aria-hidden="true">
+            <div class="on"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 11.5 L12 4.5 L20 11.5 V19.5 H14.5 V14.5 H9.5 V19.5 H4 Z" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linejoin="round"/></svg>Home</div>
+            <div><svg width="24" height="24" viewBox="0 0 24 24"><g transform="rotate(-40 12 12)"><rect x="3" y="8.5" width="18" height="7" rx="3.5" fill="none" stroke="#94A3B8" stroke-width="1.8"/><line x1="12" y1="8.5" x2="12" y2="15.5" stroke="#94A3B8" stroke-width="1.8"/></g></svg>Medications</div>
+            <div><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3.5 L14 9.5 L20 11.5 L14 13.5 L12 19.5 L10 13.5 L4 11.5 L10 9.5 Z" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round"/></svg>AI</div>
+            <div><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="#94A3B8" stroke-width="1.8"/><path d="M5 19.5 C5 16 8 14 12 14 C16 14 19 16 19 19.5" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/></svg>Profile</div>
+          </div>
+        </div>
+
+        <div class="device-home"><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="problem">
+  <div class="wrap section split">
+    <div data-reveal="1" class="stack" style="gap: 18px;">
+      <div class="eyebrow" style="color: var(--mint);">The problem</div>
+      <h2 class="h2" style="font-size: clamp(30px, 4vw, 44px); color: var(--cream);">Taking medication on time is harder than it sounds.</h2>
+      <p style="margin: 0; max-width: 520px; font: 400 18px/1.6 var(--dm); color: rgba(250, 247, 242, 0.85); text-wrap: pretty;">Long-term treatment means juggling different drugs, doses, forms and intervals — often for years. Paper charts and generic alarms don't know when a refill is due or that an injection runs every 8 hours.</p>
+    </div>
+    <div data-reveal="2" class="stat-card">
+      <div style="font: 700 clamp(56px, 8vw, 88px)/1 var(--poppins); color: var(--cream); letter-spacing: -2px;">~50%</div>
+      <div style="font: 500 19px/1.5 var(--dm); color: var(--cream); text-wrap: pretty;">of people with chronic conditions in developed countries don't take their medication as prescribed.</div>
+      <div style="height: 1px; background: rgba(255, 255, 255, 0.18); margin: 6px 0;"></div>
+      <div style="font: 400 14px var(--dm); color: rgba(250, 247, 242, 0.75);">Source: World Health Organization, <i>Adherence to Long-Term Therapies</i> (2003)</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="wrap section stack" style="gap: 44px;">
+  <div data-reveal="1" class="section-head">
+    <div class="eyebrow">How it works</div>
+    <h2 class="h2">Set up once. ReMed handles the rest.</h2>
+  </div>
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));">
+    <div data-reveal="1" class="card">
+      <div class="step-num">1</div>
+      <h3 class="card-title" style="margin: 0;">Add your medication</h3>
+      <p class="body" style="margin: 0;">Pick the form — pill, liquid, injection, inhaler or drops — then the dose and unit. Add as many drugs as your treatment needs.</p>
+    </div>
+    <div data-reveal="2" class="card">
+      <div class="step-num">2</div>
+      <h3 class="card-title" style="margin: 0;">Set the schedule</h3>
+      <p class="body" style="margin: 0;">Every few hours, every few days, or at specific times. Set the first dose and ReMed builds the calendar.</p>
+    </div>
+    <div data-reveal="3" class="card">
+      <div class="step-num" style="background: var(--coral);">3</div>
+      <h3 class="card-title" style="margin: 0;">Get reminded &amp; track</h3>
+      <p class="body" style="margin: 0;">A reminder arrives when a dose is due. Mark it taken or snooze it, and watch your stock count down to the next refill.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT TOUR -->
+<section id="tour" class="band">
+  <div class="wrap section split">
+    <div class="stack" style="gap: 28px;">
+      <div data-reveal="1" class="stack" style="gap: 12px;">
+        <div class="eyebrow">Product tour</div>
+        <h2 class="h2">A closer look inside ReMed</h2>
+      </div>
+      <div class="stack" style="gap: 10px;" role="group" aria-label="Product tour screens">
+        <button type="button" class="tour-tab on" data-tab="0" aria-pressed="true">
+          <span class="t-label">Guided setup</span>
+          <span class="t-desc">A three-step flow captures each drug, its form, dose and schedule — no medical jargon required.</span>
+          <span class="t-bar run" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="tour-tab" data-tab="1" aria-pressed="false">
+          <span class="t-label">Stock &amp; refills</span>
+          <span class="t-desc">Every dose taken counts down the stock, so ReMed can flag a refill before the last dose runs out.</span>
+          <span class="t-bar" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="tour-tab" data-tab="2" aria-pressed="false">
+          <span class="t-label">ReMed AI</span>
+          <span class="t-desc">Ask about your schedule and adherence history in plain language and act on the answer in one tap.</span>
+          <span class="t-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="halo" style="width: 480px; height: 480px; background: rgba(251, 113, 133, 0.08);" aria-hidden="true"></div>
+      <div class="device-zoom tour-zoom">
+        <div class="device" aria-hidden="true">
+          <div class="device-island"></div>
+          <div class="device-status">
+            <div><time>9:41</time></div>
+            <div>
+              <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="0.7"/><rect x="4.8" y="5" width="3.2" height="7" rx="0.7"/><rect x="9.6" y="2.5" width="3.2" height="9.5" rx="0.7"/><rect x="14.4" y="0" width="3.2" height="12" rx="0.7"/></svg>
+              <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z"/><path d="M8.5 6.8C9.9 6.8 11.1 7.3 12 8.2L13.1 7.1C11.8 5.9 10.2 5.1 8.5 5.1C6.8 5.1 5.2 5.9 3.9 7.1L5 8.2C5.9 7.3 7.1 6.8 8.5 6.8Z"/><circle cx="8.5" cy="10.5" r="1.5"/></svg>
+              <svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" stroke="#000" stroke-opacity="0.35" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5V8.5C25.8 8.2 26.5 7.2 26.5 6.5C26.5 5.8 25.8 4.8 25 4.5Z" fill-opacity="0.4"/></svg>
+            </div>
+          </div>
+
+          <div class="device-screen">
+            <!-- Tab 0: guided setup -->
+            <div class="tour-screen stack fade" data-screen="0" style="height: 100%; gap: 14px; padding: 62px 20px 24px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="round-btn" style="width: 40px; height: 40px;"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19" fill="none" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div style="font: 600 19px var(--poppins); color: var(--navy);">Add Medication</div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font: 500 13px var(--dm); color: var(--slate-500);">Step 2 of 3</span>
+                  <span style="font: 700 13px var(--dm); color: var(--teal);">67%</span>
+                </div>
+                <div class="bar" style="background: #E9E4DB;"><div style="width: 67%;"></div></div>
+              </div>
+              <div>
+                <div style="font: 700 27px var(--poppins); color: var(--navy); letter-spacing: -0.5px;">Drugs &amp; Schedules</div>
+                <div class="app-sub">Add each drug with its dosage schedule.</div>
+              </div>
+              <div class="app-card stack" style="padding: 18px; gap: 16px;">
+                <div class="stack" style="gap: 8px;">
+                  <div style="font: 600 15px var(--poppins); color: var(--navy);">Dosage Form</div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <div class="chip on">Pill</div><div class="chip">Liquid</div><div class="chip">Injection</div><div class="chip">Inhaler</div><div class="chip">Drops</div>
+                  </div>
+                </div>
+                <div class="stack" style="gap: 8px;">
+                  <div style="font: 600 15px var(--poppins); color: var(--navy);">Drug Name</div>
+                  <div class="field-box" style="border-color: var(--teal); font-weight: 500; color: var(--navy);">Paracetamol 500mg</div>
+                </div>
+                <div class="stack" style="gap: 8px;">
+                  <div style="font: 600 15px var(--poppins); color: var(--navy);">Schedule</div>
+                  <div class="segmented">
+                    <div style="flex: 1; height: 40px; border-radius: 11px; background: var(--teal); display: flex; align-items: center; justify-content: center; font: 600 14px var(--dm); color: #FFFFFF;">Fixed Interval</div>
+                    <div style="flex: 1; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font: 500 14px var(--dm); color: var(--slate-500);">Specific Times</div>
+                  </div>
+                  <div class="field-box" style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>Every 8 hours from</span>
+                    <span style="font: 600 15px var(--poppins); color: var(--navy);">8:00 AM</span>
+                  </div>
+                </div>
+              </div>
+              <div style="flex: 1;"></div>
+              <div style="height: 54px; border-radius: 16px; background: var(--coral); box-shadow: 0 8px 20px rgba(251, 113, 133, 0.35); display: flex; align-items: center; justify-content: center; font: 600 17px var(--poppins); color: #FFFFFF;">Next Step</div>
+            </div>
+
+            <!-- Tab 1: stock & refills -->
+            <div class="tour-screen stack fade" data-screen="1" style="height: 100%; gap: 16px; padding: 70px 20px 24px;" hidden>
+              <div>
+                <div class="app-title">Medications</div>
+                <div class="app-sub">3 active · stock tracked</div>
+              </div>
+              <div style="background: rgba(245, 158, 11, 0.12); border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+                <div style="width: 38px; height: 38px; border-radius: 999px; background: var(--amber); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 7 V13 M12 16.5 V17" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/></svg>
+                </div>
+                <div class="stack" style="gap: 2px;">
+                  <span style="font: 600 15px var(--poppins); color: #92400E;">Hemlibra is running low</span>
+                  <span style="font: 400 13px var(--dm); color: #B45309;">4 doses left · refill in ~2 days</span>
+                </div>
+              </div>
+              <div class="app-card stack" style="padding: 16px; gap: 12px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <div><div class="app-strong">Hemlibra</div><div class="app-muted">1.5 mL · Injection · every 8 hours</div></div>
+                  <span style="font: 700 13px var(--dm); color: #B45309;">4 left</span>
+                </div>
+                <div class="bar"><div style="width: 13%; background: var(--amber);"></div></div>
+              </div>
+              <div class="app-card stack" style="padding: 16px; gap: 12px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <div><div class="app-strong">Paracetamol</div><div class="app-muted">500 mg · Tablet · 8:00 AM, 8:00 PM</div></div>
+                  <span style="font: 700 13px var(--dm); color: var(--teal);">24 left</span>
+                </div>
+                <div class="bar"><div style="width: 60%;"></div></div>
+              </div>
+              <div class="app-card stack" style="padding: 16px; gap: 12px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <div><div class="app-strong">Vitamin D drops</div><div class="app-muted">5 drops · Daily at 9:00 AM</div></div>
+                  <span style="font: 700 13px var(--dm); color: var(--teal);">No tracking</span>
+                </div>
+              </div>
+              <div style="flex: 1;"></div>
+              <div style="border: 1.5px dashed #B9B1A3; border-radius: 16px; padding: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px var(--dm); color: var(--teal);">+ Add Medication</div>
+            </div>
+
+            <!-- Tab 2: AI -->
+            <div class="tour-screen stack fade" data-screen="2" style="height: 100%; gap: 14px; padding: 70px 20px 24px;" hidden>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="width: 44px; height: 44px; border-radius: 999px; background: var(--teal); display: flex; align-items: center; justify-content: center;">
+                  <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3.5 L14 9.5 L20 11.5 L14 13.5 L12 19.5 L10 13.5 L4 11.5 L10 9.5 Z" fill="#FFFFFF"/></svg>
+                </div>
+                <div><div style="font: 600 19px var(--poppins); color: var(--navy);">ReMed AI</div><div style="font: 400 13px var(--dm); color: var(--green);">Online</div></div>
+              </div>
+              <div style="height: 1px; background: var(--line);"></div>
+              <div class="bubble-me">When is my next dose?</div>
+              <div class="bubble-ai">Your next dose is <b>Hemlibra, 1.5 mL</b> at 5:00 PM today. Want a reminder 15 minutes early?</div>
+              <div style="display: flex; gap: 8px;">
+                <div style="padding: 9px 14px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid var(--teal); font: 600 13px var(--dm); color: var(--teal);">Yes, remind me</div>
+                <div style="padding: 9px 14px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid var(--line-strong); font: 500 13px var(--dm); color: var(--slate-500);">No thanks</div>
+              </div>
+              <div class="bubble-me">How many doses did I miss this week?</div>
+              <div class="bubble-ai typing" style="display: flex; gap: 5px; padding: 14px 18px;"><span></span><span></span><span></span></div>
+              <div style="flex: 1;"></div>
+              <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1.5px solid var(--line-strong); border-radius: 18px; padding: 8px 8px 8px 16px;">
+                <span style="flex: 1; font: 400 15px var(--dm); color: var(--slate-400);">Ask about your medications…</span>
+                <div style="width: 40px; height: 40px; border-radius: 12px; background: var(--coral); display: flex; align-items: center; justify-content: center;">
+                  <svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="device-home"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="wrap section stack" style="gap: 44px;">
+  <div data-reveal="1" class="section-head">
+    <div class="eyebrow">What ReMed does</div>
+    <h2 class="h2">Everything between the prescription and the next dose.</h2>
+  </div>
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));">
+    <div data-reveal="1" class="card">
+      <div class="feat-icon" style="background: rgba(251, 113, 133, 0.14);"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 a5 5 0 0 1 5 5 v3 l1.8 2.8 H5.2 L7 12 V9 a5 5 0 0 1 5-5 Z" fill="#FB7185"/><circle cx="12" cy="17.5" r="1.6" fill="#FB7185"/></svg></div>
+      <h3 class="card-title" style="margin: 0;">Smart reminders</h3>
+      <p class="body" style="margin: 0;">Fixed intervals or specific times, with one-tap snooze when you need a few more minutes.</p>
+    </div>
+    <div data-reveal="2" class="card">
+      <div class="feat-icon" style="background: rgba(34, 197, 94, 0.14);"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5 L10 16.5 L18 8" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3 class="card-title" style="margin: 0;">Dose tracking</h3>
+      <p class="body" style="margin: 0;">A daily progress ring and weekly calendar show what's taken, what's next and what was missed.</p>
+    </div>
+    <div data-reveal="3" class="card">
+      <div class="feat-icon" style="background: rgba(15, 118, 110, 0.1);"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-40 12 12)"><rect x="3" y="8.5" width="18" height="7" rx="3.5" fill="none" stroke="#0F766E" stroke-width="1.8"/><line x1="12" y1="8.5" x2="12" y2="15.5" stroke="#0F766E" stroke-width="1.8"/></g></svg></div>
+      <h3 class="card-title" style="margin: 0;">Refill alerts</h3>
+      <p class="body" style="margin: 0;">Enter your stock once — ReMed counts down with every dose and warns you before you run out.</p>
+    </div>
+    <div data-reveal="4" class="card">
+      <div class="feat-icon" style="background: rgba(245, 158, 11, 0.14);"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 L14 9.5 L20 11.5 L14 13.5 L12 19.5 L10 13.5 L4 11.5 L10 9.5 Z" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+      <h3 class="card-title" style="margin: 0;">ReMed AI</h3>
+      <p class="body" style="margin: 0;">Ask about your schedule and history in plain language, any time of day.</p>
+    </div>
+    <div data-reveal="1" class="card">
+      <div class="feat-icon" style="background: rgba(15, 118, 110, 0.1);"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 C12 4 6.5 10.5 6.5 14.5 a5.5 5.5 0 0 0 11 0 C17.5 10.5 12 4 12 4 Z" fill="none" stroke="#0F766E" stroke-width="1.8"/></svg></div>
+      <h3 class="card-title" style="margin: 0;">Every dosage form</h3>
+      <p class="body" style="margin: 0;">Pills, liquids, injections, inhalers and drops — with units and routes that match your prescription.</p>
+    </div>
+    <div data-reveal="2" class="card dark">
+      <div class="feat-icon" style="background: #1E293B;"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5 A8 8 0 0 1 9.5 5 A8 8 0 1 0 19 14.5 Z" fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+      <h3 class="card-title" style="margin: 0; color: #F8FAFC;">Light &amp; dark mode</h3>
+      <p class="body" style="margin: 0; color: #CBD5E1;">Easy on the eyes for a late-night dose, clear and bright in the morning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section id="who" class="band">
+  <div class="wrap section stack" style="gap: 44px;">
+    <div data-reveal="1" class="section-head">
+      <div class="eyebrow">Who it's for</div>
+      <h2 class="h2">Built for treatment that doesn't stop.</h2>
+    </div>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));">
+      <div data-reveal="1" class="who-card">
+        <h3 class="card-title" style="margin: 0;">People with chronic conditions</h3>
+        <p class="body" style="margin: 0;">Hemophilia, diabetes, hypertension, asthma, epilepsy — long-term regimens where every dose counts.</p>
+      </div>
+      <div data-reveal="2" class="who-card">
+        <h3 class="card-title" style="margin: 0;">Parents &amp; caregivers</h3>
+        <p class="body" style="margin: 0;">Keeping track of a child's or relative's medication alongside your own.</p>
+      </div>
+      <div data-reveal="3" class="who-card">
+        <h3 class="card-title" style="margin: 0;">Complex regimens</h3>
+        <p class="body" style="margin: 0;">Several drugs, mixed forms and unusual intervals — injections every 8 hours, drops twice a day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section id="waitlist" class="wrap section" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; align-items: start;">
+  <div data-reveal="1" class="stack" style="gap: 16px;">
+    <div class="eyebrow">Early access</div>
+    <h2 class="h2">Join the ReMed waitlist</h2>
+    <p style="margin: 0; max-width: 440px; font: 400 17px/1.6 var(--dm); color: var(--slate-700); text-wrap: pretty;">Be among the first to try ReMed. Telling us about your condition helps us shape reminders around the people who need them most.</p>
+    <div class="stack" style="gap: 12px; margin-top: 8px; font: 500 15px var(--dm); color: var(--slate-700);">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0;"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="#0F766E" stroke-width="1.8"/><path d="M8 10.5 V8 a4 4 0 0 1 8 0 V10.5" fill="none" stroke="#0F766E" stroke-width="1.8"/></svg>
+        Your details stay private and are never sold.
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0;"><path d="M12 4 a5 5 0 0 1 5 5 v3 l1.8 2.8 H5.2 L7 12 V9 a5 5 0 0 1 5-5 Z" fill="none" stroke="#0F766E" stroke-width="1.8"/></svg>
+        One email when your invite is ready. No spam.
       </div>
     </div>
   </div>
 
-  <svg class="absolute left-1/2 -translate-x-1/2 bottom-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
-    <path class="dotted-v" d="M8,0 L8,40"/>
-  </svg>
-</section>
-
-<!-- SECTION 4: MISSION -->
-<section class="relative bg-navy py-20 md:py-28">
-  <svg class="absolute left-1/2 -translate-x-1/2 top-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
-    <path class="dotted-v" d="M8,0 L8,40"/>
-  </svg>
-
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="grid md:grid-cols-2 gap-12 items-center">
-      <div class="reveal relative">
-        <svg class="hidden md:block absolute -right-6 top-0 h-full w-4" viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true">
-          <path class="dotted-v" d="M8,0 L8,100"/>
-        </svg>
-        <span class="block font-dm font-semibold text-xs text-mint uppercase tracking-widest mb-4">
-          Our Mission
-        </span>
-        <h2 class="font-lora font-semibold text-3xl md:text-4xl text-white mb-5">
-          Not just reminders. Recognition.
-        </h2>
-        <div class="w-12 h-[3px] bg-coral mb-6"></div>
-        <p class="font-dm text-muted text-base mb-5">
-          Every person managing a serious illness already knows what they need to do. They don't need a lecture. They need a system that works the way their actual schedule works — with flexible intervals, intelligent suggestions based on their condition, and reminders that actually fire.
-        </p>
-        <p class="font-dm text-muted text-base">
-          Re-Med was built by someone who lives this. That's not a marketing line. That's the whole reason it exists.
-        </p>
+  <div data-reveal="2" class="form-card">
+    <div id="wlSuccess" class="stack fade" style="align-items: center; text-align: center; gap: 14px; padding: 28px 0;" hidden aria-live="polite">
+      <div style="position: relative; width: 76px; height: 76px;">
+        <span style="position: absolute; inset: 0; border-radius: 999px; background: rgba(34, 197, 94, 0.25); animation: rmPing 1.2s ease-out 0.3s 2;"></span>
+        <div style="position: absolute; inset: 0; border-radius: 999px; background: rgba(34, 197, 94, 0.15); display: flex; align-items: center; justify-content: center; animation: rmPop 0.5s ease both;">
+          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5 L10 16.5 L18 8" fill="none" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
       </div>
-
-      <div class="reveal bg-ink rounded-xl2 h-72 md:h-full min-h-[280px] flex items-center justify-center">
-        <img src="logo.png" alt="Re-Med logo" width="140" height="140" class="w-28 h-28 md:w-36 md:h-36 rounded-3xl" loading="lazy">
-      </div>
+      <div style="font: 700 26px var(--poppins); color: var(--navy); letter-spacing: -0.5px;">You're on the list<span id="wlFirstName"></span>!</div>
+      <div style="max-width: 360px; font: 400 16px/1.55 var(--dm); color: var(--slate-500);">We'll email <b id="wlEmailOut" style="color: var(--navy);"></b> as soon as ReMed is ready for you.</div>
+      <button type="button" id="wlReset" style="margin-top: 8px; background: none; border: none; cursor: pointer; font: 600 15px var(--dm); color: var(--teal);">Add another person</button>
     </div>
-  </div>
 
-  <svg class="absolute left-1/2 -translate-x-1/2 bottom-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
-    <path class="dotted-v" d="M8,0 L8,40"/>
-  </svg>
-</section>
-
-<!-- SECTION 5: WAITLIST CLOSE -->
-<section id="waitlist" class="relative bg-cream py-20 md:py-28">
-  <svg class="absolute left-1/2 -translate-x-1/2 top-0 h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
-    <path class="dotted-v" d="M8,0 L8,40"/>
-  </svg>
-
-  <div class="max-w-xl mx-auto px-6 text-center reveal">
-    <h2 class="font-lora font-semibold text-3xl md:text-4xl text-ink mb-4">
-      If this is your life, follow along.
-    </h2>
-    <p class="font-dm text-slatetext text-base mb-9">
-      Be the first to know when Re-Med launches. No spam. Just updates from the team building it.
-    </p>
-
-    <form id="closeForm" class="max-w-md mx-auto text-left" novalidate>
-      <div class="space-y-4">
-        <div>
-          <label for="closeEmail" class="block font-dm text-sm text-ink mb-1.5">Email <span class="text-coral">*</span></label>
-          <input
-            type="email"
-            id="closeEmail"
-            required
-            autocomplete="email"
-            placeholder="you@email.com"
-            class="w-full font-dm text-sm rounded-[16px] border border-slate300 px-5 py-3.5 bg-white focus:border-teal outline-none"
-          >
+    <form id="wlForm" class="stack" style="gap: 22px;" novalidate>
+      <div class="stack" style="gap: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font: 600 13px var(--dm); color: var(--slate-500);"><span id="wlDone">0</span> of <span id="wlTotal">4</span> answered</span>
+          <span style="font: 700 13px var(--dm); color: var(--teal);"><span id="wlPct">0</span>%</span>
         </div>
-        <div>
-          <label for="closeName" class="block font-dm text-sm text-ink mb-1.5">Name <span class="text-coral">*</span></label>
-          <input
-            type="text"
-            id="closeName"
-            required
-            autocomplete="name"
-            placeholder="Your name"
-            class="w-full font-dm text-sm rounded-[16px] border border-slate300 px-5 py-3.5 bg-white focus:border-teal outline-none"
-          >
-        </div>
-        <fieldset>
-          <legend class="block font-dm text-sm text-ink mb-1.5">Gender <span class="text-coral">*</span></legend>
-          <div id="closeGenderBox" class="flex flex-wrap gap-x-6 gap-y-2 border border-slate300 rounded-[16px] px-5 py-4 bg-white">
-            <label class="inline-flex items-center gap-2 font-dm text-sm text-slatetext">
-              <input type="radio" name="closeGender" value="Male" required class="accent-teal">
-              Male
-            </label>
-            <label class="inline-flex items-center gap-2 font-dm text-sm text-slatetext">
-              <input type="radio" name="closeGender" value="Female" required class="accent-teal">
-              Female
-            </label>
-            <label class="inline-flex items-center gap-2 font-dm text-sm text-slatetext">
-              <input type="radio" name="closeGender" value="Prefer not to say" required class="accent-teal">
-              Prefer not to say
-            </label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend class="block font-dm text-sm text-ink mb-1.5">Do you have any rare or chronic illness? <span class="text-coral">*</span></legend>
-          <div id="closeIllnessBox" class="flex flex-wrap gap-x-6 gap-y-2 border border-slate300 rounded-[16px] px-5 py-4 bg-white">
-            <label class="inline-flex items-center gap-2 font-dm text-sm text-slatetext">
-              <input type="radio" name="closeIllness" value="Yes" required class="accent-teal">
-              Yes
-            </label>
-            <label class="inline-flex items-center gap-2 font-dm text-sm text-slatetext">
-              <input type="radio" name="closeIllness" value="No" required class="accent-teal">
-              No
-            </label>
-            <label class="inline-flex items-center gap-2 font-dm text-sm text-slatetext">
-              <input type="radio" name="closeIllness" value="Prefer not to say" required class="accent-teal">
-              Prefer not to say
-            </label>
-          </div>
-        </fieldset>
-        <div>
-          <label for="closeCondition" class="block font-dm text-sm text-ink mb-1.5">Which condition? <span class="text-coral">*</span> <span class="text-slatetext font-normal">(enter N/A if none)</span></label>
-          <input
-            type="text"
-            id="closeCondition"
-            required
-            placeholder="e.g. Hemophilia"
-            class="w-full font-dm text-sm rounded-[16px] border border-slate300 px-5 py-3.5 bg-white focus:border-teal outline-none"
-          >
+        <div class="bar" role="progressbar" aria-label="Form progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="wlBar">
+          <div id="wlBarFill" style="width: 0%; transition: width 0.4s ease;"></div>
         </div>
       </div>
-      <button type="submit" class="w-full mt-4 font-dm font-semibold text-sm text-white bg-teal rounded-[16px] px-6 py-3.5 hover:opacity-90 transition-opacity">
-        Join the waitlist →
+
+      <div class="field">
+        <label for="wlName" class="form-label">Name <em>*</em></label>
+        <div class="input-wrap">
+          <input id="wlName" class="input" type="text" placeholder="e.g., David Mensah" autocomplete="name" aria-describedby="wlNameErr">
+          <svg class="input-ok" id="wlNameOk" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 12.5 L10 16.5 L18 8" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="err" id="wlNameErr" hidden>Please enter your name.</span>
+      </div>
+
+      <div class="field">
+        <label for="wlEmail" class="form-label">Email <em>*</em></label>
+        <div class="input-wrap">
+          <input id="wlEmail" class="input" type="email" placeholder="you@example.com" autocomplete="email" aria-describedby="wlEmailErr">
+          <svg class="input-ok" id="wlEmailOk" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 12.5 L10 16.5 L18 8" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="err" id="wlEmailErr" hidden>Please enter a valid email address.</span>
+      </div>
+
+      <div class="field" role="group" aria-labelledby="wlGenderLbl">
+        <span id="wlGenderLbl" class="form-label">Gender <em>*</em></span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;" data-choice="gender">
+          <button type="button" class="pill-opt" data-value="Male" aria-pressed="false">Male</button>
+          <button type="button" class="pill-opt" data-value="Female" aria-pressed="false">Female</button>
+          <button type="button" class="pill-opt" data-value="Prefer not to say" aria-pressed="false">Prefer not to say</button>
+        </div>
+        <span class="err" id="wlGenderErr" hidden>Please select an option.</span>
+      </div>
+
+      <div class="field" role="group" aria-labelledby="wlCondLbl">
+        <span id="wlCondLbl" class="form-label">Do you have any condition? <em>*</em></span>
+        <div class="segmented" data-choice="hasCond">
+          <button type="button" class="seg-opt" data-value="Yes" aria-pressed="false">Yes</button>
+          <button type="button" class="seg-opt" data-value="No" aria-pressed="false">No</button>
+        </div>
+        <span class="err" id="wlHasCondErr" hidden>Please choose Yes or No.</span>
+      </div>
+
+      <div id="wlWhich" class="stack fade" style="gap: 10px; background: var(--cream); border-radius: 18px; padding: 16px;" hidden>
+        <label for="wlCondition" class="form-label">If yes, which one? <em>*</em></label>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="wlCondChips">
+          <button type="button" class="pill-opt sm" aria-pressed="false">Hemophilia</button>
+          <button type="button" class="pill-opt sm" aria-pressed="false">Diabetes</button>
+          <button type="button" class="pill-opt sm" aria-pressed="false">Hypertension</button>
+          <button type="button" class="pill-opt sm" aria-pressed="false">Asthma</button>
+          <button type="button" class="pill-opt sm" aria-pressed="false">Epilepsy</button>
+          <button type="button" class="pill-opt sm" aria-pressed="false">Heart disease</button>
+        </div>
+        <input id="wlCondition" class="input" type="text" placeholder="Type your condition" aria-describedby="wlConditionErr">
+        <span class="err" id="wlConditionErr" hidden>Please tell us which condition.</span>
+      </div>
+
+      <button type="submit" id="wlSubmit" class="submit-btn">
+        <span id="wlSubmitIdle" style="display: flex; align-items: center; gap: 10px;">
+          Join the waitlist
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span id="wlSubmitBusy" style="display: flex; align-items: center; gap: 10px;" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          Joining…
+        </span>
       </button>
     </form>
-    <p id="closeError" class="hidden text-coral text-xs font-dm mt-2 text-center">Please fill in every field with a valid email</p>
-
-    <p class="font-dm text-sm text-ink font-medium mt-6">Feel remembered. Feel important. Your health matters here.</p>
-
-    <div class="flex items-center justify-center gap-2 font-dm font-semibold text-base mt-10">
-      <img src="logo.png" alt="Re-Med logo" width="24" height="24" class="h-6 w-6 rounded-md" loading="lazy">
-      <span><span class="text-teal">Re</span><span class="text-coral">-</span><span class="text-teal">Med</span></span>
-    </div>
-  </div>
-
-  <div class="flex justify-center mt-10">
-    <svg class="h-10 w-4" viewBox="0 0 16 40" aria-hidden="true">
-      <path class="dotted-v" d="M8,0 L8,30"/>
-      <circle cx="8" cy="34" r="5" fill="#0F766E"/>
-    </svg>
   </div>
 </section>
+
+</main>
+
+<footer style="background: var(--navy);">
+  <div class="wrap" style="padding-top: 36px; padding-bottom: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <div style="font: 600 22px var(--poppins); color: var(--cream); letter-spacing: -0.5px;">Re<span style="color: var(--mint);">Med</span></div>
+      <span style="font: italic 400 16px var(--lora); color: var(--slate-400);">Never miss a dose.</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 20px; font: 400 14px var(--dm); color: var(--slate-400);">
+      <a href="#waitlist" style="font-weight: 500; color: var(--mint); text-decoration: none;">Join the waitlist</a>
+      <span>© <span id="year">2026</span> ReMed</span>
+    </div>
+  </div>
+</footer>
 
 <script>
   // ==== CONFIG ====
   // Wired to the "ReMed Waitlist" Google Form (https://forms.gle/gyChyMziBiiUw3tV6).
   // That form requires all five of Email, Name, Gender, the illness Yes/No question, and
   // the condition question — a partial submission is rejected server-side with HTTP 400,
-  // so every field below must be sent on every submit.
+  // so every field below must be sent on every submit (condition goes as "N/A" when the
+  // visitor answers No, since the design only asks "which one?" after a Yes).
   // If the form's questions ever change, regenerate these entry IDs via the form's
   // three-dot menu → "Get pre-filled link".
   const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdEqH2WD_Nm7Y0vzud8oR_TpUbk1mRJwjP2qQRD9nrYLLPjkg/formResponse";
@@ -441,88 +896,199 @@
     condition: "entry.1497506811"
   };
 
-  function isValidEmail(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  }
+  const $ = (id) => document.getElementById(id);
+  $('year').textContent = new Date().getFullYear();
 
-  function wireForm(prefix, errorId) {
-    const form = document.getElementById(prefix + 'Form');
-    const emailInput = document.getElementById(prefix + 'Email');
-    const nameInput = document.getElementById(prefix + 'Name');
-    const conditionInput = document.getElementById(prefix + 'Condition');
-    const genderBox = document.getElementById(prefix + 'GenderBox');
-    const illnessBox = document.getElementById(prefix + 'IllnessBox');
-    const errorEl = document.getElementById(errorId);
-    const button = form.querySelector('button');
+  // ==== Hero phone demo ====
+  (function () {
+    const state = { taken: false, snoozed: false, toast: false };
+    const toast = $('heroToast');
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const email = emailInput.value.trim();
-      const name = nameInput.value.trim();
-      const condition = conditionInput.value.trim();
-      const genderInput = form.querySelector('input[name="' + prefix + 'Gender"]:checked');
-      const illnessInput = form.querySelector('input[name="' + prefix + 'Illness"]:checked');
+    function render() {
+      const time = state.snoozed ? '9:10 AM' : '9:00 AM';
+      document.querySelectorAll('.js-taken').forEach((el) => { el.textContent = state.taken ? '2' : '1'; });
+      document.querySelectorAll('.js-dose-time').forEach((el) => { el.textContent = time; });
+      $('heroRing').setAttribute('stroke-dasharray', state.taken ? '251.2 251.2' : '125.6 251.2');
+      $('heroGreetSub').textContent = state.taken ? 'All caught up — nice work!' : 'Stay healthy today!';
+      $('heroRemaining').hidden = state.taken;
+      $('heroAllDone').hidden = !state.taken;
+      $('heroActions').hidden = state.taken;
+      $('heroTakenRow').hidden = !state.taken;
+      $('heroSnooze').textContent = state.snoozed ? 'Snoozed' : 'Snooze';
+      $('heroSnooze').setAttribute('aria-pressed', String(state.snoozed));
+      toast.classList.toggle('show', state.toast && !state.taken);
+      $('heroDone').classList.toggle('show', state.taken);
+    }
 
-      const valid = isValidEmail(email) && name.length > 0 && condition.length > 0 && genderInput && illnessInput;
+    setTimeout(() => { state.toast = true; render(); }, 1200);
+    $('heroTake').addEventListener('click', () => { state.taken = true; state.toast = false; render(); $('heroUndo').focus(); });
+    $('heroUndo').addEventListener('click', () => { state.taken = false; render(); $('heroTake').focus(); });
+    $('heroSnooze').addEventListener('click', () => { state.snoozed = !state.snoozed; render(); });
+  })();
 
-      [emailInput, nameInput, conditionInput, genderBox, illnessBox].forEach(function (el) {
-        el.classList.remove('border-coral');
+  // ==== Product tour ====
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('.tour-tab'));
+    const screens = Array.from(document.querySelectorAll('.tour-screen'));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let paused = reduceMotion;
+
+    function show(i) {
+      current = i;
+      tabs.forEach((tab, idx) => {
+        const on = idx === i;
+        tab.classList.toggle('on', on);
+        tab.setAttribute('aria-pressed', String(on));
+        const bar = tab.querySelector('.t-bar');
+        bar.classList.remove('run');
+        if (on && !paused) { void bar.offsetWidth; bar.classList.add('run'); }
       });
+      screens.forEach((s, idx) => { s.hidden = idx !== i; });
+    }
 
-      if (!valid) {
-        errorEl.classList.remove('hidden');
-        if (!isValidEmail(email)) emailInput.classList.add('border-coral');
-        if (!name) nameInput.classList.add('border-coral');
-        if (!genderInput) genderBox.classList.add('border-coral');
-        if (!illnessInput) illnessBox.classList.add('border-coral');
-        if (!condition) conditionInput.classList.add('border-coral');
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => { paused = true; show(i); }));
+    setInterval(() => { if (!paused && !document.hidden) show((current + 1) % tabs.length); }, 5000);
+    show(0);
+  })();
+
+  // ==== Scroll reveal ====
+  (function () {
+    const els = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el) => io.observe(el));
+  })();
+
+  // ==== Waitlist form ====
+  (function () {
+    const form = $('wlForm');
+    const nameIn = $('wlName');
+    const emailIn = $('wlEmail');
+    const condIn = $('wlCondition');
+    const chips = Array.from($('wlCondChips').querySelectorAll('button'));
+    const state = { gender: '', hasCond: '', tried: false, loading: false };
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function errors() {
+      return {
+        name: !nameIn.value.trim(),
+        email: !isValidEmail(emailIn.value.trim()),
+        gender: !state.gender,
+        hasCond: !state.hasCond,
+        condition: state.hasCond === 'Yes' && !condIn.value.trim(),
+      };
+    }
+
+    function render() {
+      const err = errors();
+      const needsWhich = state.hasCond === 'Yes';
+      const total = needsWhich ? 5 : 4;
+      const done = [!err.name, !err.email, !err.gender, !err.hasCond, needsWhich && !err.condition].filter(Boolean).length;
+      const pct = Math.round((done / total) * 100);
+
+      $('wlDone').textContent = done;
+      $('wlTotal').textContent = total;
+      $('wlPct').textContent = pct;
+      $('wlBarFill').style.width = pct + '%';
+      $('wlBar').setAttribute('aria-valuenow', String(pct));
+
+      $('wlNameOk').hidden = err.name;
+      $('wlEmailOk').hidden = err.email;
+      $('wlWhich').hidden = !needsWhich;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(condIn.value === c.textContent)));
+
+      const show = (id, bad, input) => {
+        const visible = state.tried && bad;
+        $(id).hidden = !visible;
+        if (input) { input.classList.toggle('invalid', visible); input.setAttribute('aria-invalid', String(visible)); }
+      };
+      show('wlNameErr', err.name, nameIn);
+      show('wlEmailErr', err.email, emailIn);
+      show('wlGenderErr', err.gender);
+      show('wlHasCondErr', err.hasCond);
+      show('wlConditionErr', err.condition, condIn);
+
+      $('wlSubmit').disabled = state.loading;
+      $('wlSubmitIdle').hidden = state.loading;
+      $('wlSubmitBusy').hidden = !state.loading;
+    }
+
+    document.querySelectorAll('[data-choice]').forEach((group) => {
+      const key = group.getAttribute('data-choice');
+      group.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state[key] = btn.getAttribute('data-value');
+          group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          render();
+        });
+      });
+    });
+
+    chips.forEach((chip) => chip.addEventListener('click', () => { condIn.value = chip.textContent; render(); }));
+    [nameIn, emailIn, condIn].forEach((el) => el.addEventListener('input', render));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (state.loading) return;
+      const err = errors();
+      if (Object.values(err).some(Boolean)) {
+        state.tried = true;
+        render();
+        const first = form.querySelector('.err:not([hidden])');
+        if (first) first.closest('.field, #wlWhich').scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
-      errorEl.classList.add('hidden');
 
+      const name = nameIn.value.trim();
+      const email = emailIn.value.trim();
       const formData = new FormData();
       formData.append(GOOGLE_FORM_FIELDS.email, email);
       formData.append(GOOGLE_FORM_FIELDS.name, name);
-      formData.append(GOOGLE_FORM_FIELDS.gender, genderInput.value);
-      formData.append(GOOGLE_FORM_FIELDS.illness, illnessInput.value);
-      formData.append(GOOGLE_FORM_FIELDS.condition, condition);
+      formData.append(GOOGLE_FORM_FIELDS.gender, state.gender);
+      formData.append(GOOGLE_FORM_FIELDS.illness, state.hasCond);
+      formData.append(GOOGLE_FORM_FIELDS.condition, state.hasCond === 'Yes' ? condIn.value.trim() : 'N/A');
+
+      state.loading = true;
+      render();
 
       // Google Forms blocks CORS for cross-origin fetch reads, so this request
       // is sent in no-cors mode. That means the browser CANNOT confirm whether
       // the submission actually succeeded server-side — this is a known
       // limitation of posting to Google Forms directly from client-side JS.
-      fetch(GOOGLE_FORM_ACTION_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: formData
-      }).catch(function () {
-        // no-cors responses are opaque; errors here are usually network-level only
-      });
-
-      button.textContent = "You're on the list ✓";
-      button.classList.remove('bg-teal');
-      button.style.backgroundColor = '#22C55E';
-      form.querySelectorAll('input').forEach(function (el) { el.disabled = true; });
+      fetch(GOOGLE_FORM_ACTION_URL, { method: 'POST', mode: 'no-cors', body: formData })
+        .catch(() => { /* opaque response; errors here are network-level only */ })
+        .finally(() => {
+          state.loading = false;
+          render();
+          const first = name.split(/\s+/)[0];
+          $('wlFirstName').textContent = first ? ', ' + first : '';
+          $('wlEmailOut').textContent = email;
+          form.hidden = true;
+          $('wlSuccess').hidden = false;
+          $('wlReset').focus();
+        });
     });
-  }
 
-  wireForm('close', 'closeError');
+    $('wlReset').addEventListener('click', () => {
+      form.reset();
+      state.gender = ''; state.hasCond = ''; state.tried = false;
+      form.querySelectorAll('[aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      $('wlSuccess').hidden = true;
+      form.hidden = false;
+      render();
+      nameIn.focus();
+    });
 
-  // Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('in'));
-  }
+    render();
+  })();
 </script>
 
 </body>
